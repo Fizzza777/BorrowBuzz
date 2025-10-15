@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BorrowBuzz - Subjects</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .subject-card p {
+            color: #9370DB; /* A visible purple color matching the theme */
+            margin-bottom: 15px; /* Added space before the book list */
+        }
+        .subject-books li {
+            margin-bottom: 10px; /* Added space between book names */
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Gradient -->
+    <div class="top-gradient"></div>
+
+    <header class="hero">
+        <div class="logo-container">
+            <img src="../images/logo.png" alt="BorrowBuzz Logo" class="logo-image">
+            <span class="slogan">Your Digital Gateway to the Library</span>
+            <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+        </div>
+        <nav class="top-nav">
+            <ul>
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="signup.html"><i class="fas fa-user-plus"></i> Sign Up</a></li>
+                <li><a href="admin-login.html"><i class="fas fa-user-shield"></i> Admin</a></li>
+                <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="#" id="logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </nav>
+        <nav class="sidebar">
+            <ul>
+                <li><a href="subjects.html" class="active"><i class="fas fa-book"></i> Subject</a></li>
+                <li><a href="trending.html"><i class="fas fa-fire"></i> Trending</a></li>
+                <li><a href="top-borrowed.html"><i class="fas fa-chart-line"></i> Top Borrowed</a></li>
+                <li><a href="just-returned.html"><i class="fas fa-undo"></i> Just Returned</a></li>
+                <li><a href="competitive-exams.html"><i class="fas fa-graduation-cap"></i> Competitive Exam</a></li>
+                <li><a href="pyq.html"><i class="fas fa-question-circle"></i> PYQ (Previous Year Questions)</a></li>
+                <li><a href="professor-suggested.html"><i class="fas fa-user-tie"></i> Professor Suggested</a></li>
+                <li><a href="dashboard.html"><i class="fas fa-user"></i> My Account</a></li>
+                <li><a href="bookmarks.html"><i class="fas fa-bookmark"></i> Bookmarks</a></li>
+                <li><a href="just-borrowed.html"><i class="fas fa-hand-holding-heart"></i> Just Borrowed</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="content-container">
+        <h1 class="page-title">SUBJECTS</h1>
+        <p class="page-subtitle">Explore textbooks and resources </p>
+        <section class="trending-books">
+            <div class="book-list">
+                <div class="book-item">
+                    <div class="subject-card">
+                        <div class="subject-icon"><i class="fas fa-cogs"></i></div>
+                        <h3>Computer Science & Engineering</h3>
+                        <p>Fundamentals of algorithms, data structures, programming, and software engineering</p>
+                        <ul class="subject-books">
+                            <li><a href="#">Introduction to Algorithms - Cormen</a></li>
+                            <li><a href="#">Clean Code - Robert C. Martin</a></li>
+                            <li><a href="#">Design Patterns - Gamma et al.</a></li>
+                            <li><a href="#">Operating System Concepts - Silberschatz</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="book-item">
+                    <div class="subject-card">
+                        <div class="subject-icon"><i class="fas fa-microchip"></i></div>
+                        <h3>Electronics & Communication</h3>
+                        <p>Digital electronics, communication systems, and signal processing essentials</p>
+                        <ul class="subject-books">
+                            <li><a href="#">Digital Design - Morris Mano</a></li>
+                            <li><a href="#">Signals and Systems - Oppenheim</a></li>
+                            <li><a href="#">Microelectronic Circuits - Sedra/Smith</a></li>
+                            <li><a href="#">Communication Systems - Simon Haykin</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="book-item">
+                    <div class="subject-card">
+                        <div class="subject-icon"><i class="fas fa-industry"></i></div>
+                        <h3>Mechanical Engineering</h3>
+                        <p>Thermodynamics, fluid mechanics, and machine design principles</p>
+                        <ul class="subject-books">
+                            <li><a href="#">Engineering Thermodynamics - Cengel</a></li>
+                            <li><a href="#">Fluid Mechanics - White</a></li>
+                            <li><a href="#">Shigley's Mechanical Engineering Design</a></li>
+                            <li><a href="#">Theory of Machines - Khurmi</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="book-item">
+                    <div class="subject-card">
+                        <div class="subject-icon"><i class="fas fa-flask"></i></div>
+                        <h3>Chemical Engineering</h3>
+                        <p>Process control, reaction engineering, and transport phenomena</p>
+                        <ul class="subject-books">
+                            <li><a href="#">Chemical Reaction Engineering - Levenspiel</a></li>
+                            <li><a href="#">Transport Phenomena - Bird/Stewart/Lightfoot</a></li>
+                            <li><a href="#">Unit Operations of Chemical Engineering - McCabe</a></li>
+                            <li><a href="#">Process Dynamics and Control - Seborg</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="book-item">
+                    <div class="subject-card">
+                        <div class="subject-icon"><i class="fas fa-drafting-compass"></i></div>
+                        <h3>Civil Engineering</h3>
+                        <p>Structural analysis, geotechnical engineering, and construction management</p>
+                        <ul class="subject-books">
+                            <li><a href="#">Structural Analysis - Hibbeler</a></li>
+                            <li><a href="#">Geotechnical Engineering - Das</a></li>
+                            <li><a href="#">Reinforced Concrete Design - MacGregor</a></li>
+                            <li><a href="#">Steel Structures - Salmon</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="book-item">
+                    <div class="subject-card">
+                        <div class="subject-icon"><i class="fas fa-bolt"></i></div>
+                        <h3>Electrical Engineering</h3>
+                        <p>Power systems, control systems, and electromagnetic theory</p>
+                        <ul class="subject-books">
+                            <li><a href="#">Electric Circuits - Nilsson/Riedel</a></li>
+                            <li><a href="#">Power System Analysis - Grainger</a></li>
+                            <li><a href="#">Modern Control Engineering - Ogata</a></li>
+                            <li><a href="#">Electromagnetic Fields - Hayt</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Gradient -->
+    <div class="bottom-gradient"></div>
+
+    <footer>
+        <p>&copy; 2025 BorrowBuzz. All rights reserved.</p>
+        <ul>
+            <li><a href="#">Help & Support</a></li>
+            <li><a href="#">Terms</a></li>
+            <li><a href="#">Donate</a></li>
+        </ul>
+    </footer>
+
+    <!-- Galaxy Simulation -->
+    <div class="galaxy-simulation">
+        <div class="star star1"></div>
+        <div class="star star2"></div>
+        <div class="star star3"></div>
+        <div class="star star4"></div>
+        <div class="star star5"></div>
+        <div class="star star6"></div>
+        <div class="star star7"></div>
+        <div class="star star8"></div>
+        <div class="star star9"></div>
+        <div class="star star10"></div>
+        <div class="star star11"></div>
+        <div class="star star12"></div>
+        <div class="star star13"></div>
+        <div class="star star14"></div>
+        <div class="star star15"></div>
+        <div class="star star16"></div>
+        <div class="star star17"></div>
+        <div class="star star18"></div>
+        <div class="star star19"></div>
+        <div class="star star20"></div>
+        <div class="star star21"></div>
+        <div class="star star22"></div>
+        <div class="star star23"></div>
+        <div class="star star24"></div>
+        <div class="star star25"></div>
+        <div class="star star26"></div>
+        <div class="star star27"></div>
+        <div class="star star28"></div>
+        <div class="star star29"></div>
+        <div class="star star30"></div>
+        <div class="shooting-star shooting-star1"></div>
+        <div class="shooting-star shooting-star2"></div>
+        <div class="shooting-star shooting-star3"></div>
+        <div class="shooting-star shooting-star4"></div>
+        <div class="shooting-star shooting-star5"></div>
+    </div>
+
+    <script src="../js/scripts.js"></script>
+</body>
+</html>

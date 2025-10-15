@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BorrowBuzz - Home</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .search-bar {
+            position: absolute;
+            top: 20px;
+            right: 50px; /* Adjusted from 20px to 50px to shift left */
+            display: flex;
+            align-items: center;
+        }
+        .search-bar input {
+            padding: 5px;
+            border: 1px solid #050101;
+            border-radius: 5px 0 0 5px;
+            outline: none;
+        }
+        .search-bar button {
+            padding: 5px 10px;
+            border: 1px solid #000000;
+            border-left: none;
+            border-radius: 0 5px 5px 0;
+            background-color: #a878d1;
+            cursor: pointer;
+        }
+        .search-bar button:hover {
+            background-color: #825ca1;
+        }
+        @media (max-width: 768px) {
+            .search-bar {
+                right: 20px;
+                top: 15px;
+            }
+            .search-bar input {
+                width: 120px;
+                padding: 6px 10px;
+            }
+            .search-bar button {
+                padding: 6px 10px;
+            }
+        }
+        @media (max-width: 480px) {
+            .search-bar {
+                right: 10px;
+                top: 10px;
+                flex-direction: column;
+                width: 100%;
+                max-width: 200px;
+                position: static;
+                margin: 10px auto;
+            }
+            .search-bar input {
+                width: 100%;
+                border-radius: 5px 5px 0 0;
+                margin-bottom: -1px;
+            }
+            .search-bar button {
+                width: 100%;
+                border-radius: 0 0 5px 5px;
+                border-left: 1px solid #ccc;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Gradient -->
+    <div class="top-gradient"></div>
+
+    <header class="hero">
+        <div class="logo-container">
+            <img src="../images/logo.png" alt="BorrowBuzz Logo" class="logo-image">
+            <span class="slogan">Your Digital Gateway to the Library</span>
+            <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+        </div>
+        <nav class="top-nav">
+            <ul>
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="signup.html"><i class="fas fa-user-plus"></i> Sign Up</a></li>
+                <li><a href="admin-login.html"><i class="fas fa-user-shield"></i> Admin</a></li>
+                <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            </ul>
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Search books...">
+                <button onclick="searchBooks()"><i class="fas fa-search"></i></button>
+            </div>
+        </nav>
+        <nav class="sidebar">
+            <ul>
+                <li><a href="subjects.html"><i class="fas fa-book"></i> Subject</a></li>
+                <li><a href="trending.html"><i class="fas fa-fire"></i> Trending</a></li>
+                <li><a href="top-borrowed.html"><i class="fas fa-chart-line"></i> Top Borrowed</a></li>
+                <li><a href="just-returned.html"><i class="fas fa-undo"></i> Just Returned</a></li>
+                <li><a href="competitive-exam.html"><i class="fas fa-graduation-cap"></i> Competitive Exam</a></li>
+                <li><a href="pyq.html"><i class="fas fa-question-circle"></i> PYQ (Previous Year Questions)</a></li>
+                <li><a href="professor-suggested.html"><i class="fas fa-user-tie"></i> Professor Suggested</a></li>
+                <li><a href="dashboard.html"><i class="fas fa-user"></i> My Account</a></li>
+                <li><a href="bookmarks.html"><i class="fas fa-bookmark"></i> Bookmarks</a></li>
+                <li><a href="just-borrowed.html"><i class="fas fa-hand-holding-heart"></i> Just Borrowed</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="content-container">
+        <h1 class="page-title">Welcome to BorrowBuzz</h1>
+        <p class="page-subtitle">Explore, Borrow, and Discover Your Next Read</p>
+        <div class="action-boxes">
+            <a href="donate.html">
+                <div class="action-box">
+                    <i class="fas fa-book"></i>
+                    <h3>Donate</h3>
+                    <p>Donate a book!</p>
+                </div>
+            </a>
+            <a href="review.html">
+                <div class="action-box">
+                    <i class="fas fa-star"></i>
+                    <h3>Review</h3>
+                    <p>Share your thoughts!</p>
+                </div>
+            </a>
+            <a href="feedback.html">
+                <div class="action-box">
+                    <i class="fas fa-comment"></i>
+                    <h3>Feedback</h3>
+                    <p>Help us improve!</p>
+                </div>
+            </a>
+        </div>
+
+        <!-- Trending Books Section -->
+        <section class="trending-books">
+            <h2>Trending Books</h2>
+            <div class="book-list">
+                <div class="book-item">
+                    <img src="https://picsum.photos/200/300?random=1" alt="The Martian Book Cover">
+                    <h3>The Martian</h3>
+                    <p>Author: Andy Weir</p>
+                    <p>Rating: 4.7/5 | Available</p>
+                </div>
+                <div class="book-item">
+                    <img src="https://picsum.photos/200/300?random=2" alt="Dune Book Cover">
+                    <h3>Dune</h3>
+                    <p>Author: Frank Herbert</p>
+                    <p>Rating: 4.6/5 | Not Available (Next: Oct 20, 2025)</p>
+                </div>
+                <div class="book-item">
+                    <img src="https://picsum.photos/200/300?random=3" alt="1984 Book Cover">
+                    <h3>1984</h3>
+                    <p>Author: George Orwell</p>
+                    <p>Rating: 4.8/5 | Available</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Professor Suggested Books Section -->
+        <section class="professor-suggestions">
+            <h2>Most Suggested Books</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Image</th>
+                        <th>Book Title</th>
+                        <th>Author</th>
+                        <th>Professor</th>
+                        <th>Subject</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><img src="https://picsum.photos/200/300?random=4" alt="Introduction to Algorithms Book Cover"></td>
+                        <td>Introduction to Algorithms</td>
+                        <td>Thomas H. Cormen</td>
+                        <td>Prof. Smith</td>
+                        <td>Computer Science</td>
+                    </tr>
+                    <tr>
+                        <td><img src="https://picsum.photos/200/300?random=5" alt="Organic Chemistry Book Cover"></td>
+                        <td>Organic Chemistry</td>
+                        <td>Paula Yurkanis Bruice</td>
+                        <td>Prof. Johnson</td>
+                        <td>Chemistry</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Top Borrowed Books Section -->
+        <section class="top-borrowed-books">
+            <h2>Top Borrowed Books</h2>
+            <div class="book-list">
+                <div class="book-item">
+                    <img src="https://picsum.photos/200/300?random=6" alt="Harry Potter and the Philosopher's Stone Book Cover">
+                    <h3>Harry Potter and the Philosopher's Stone</h3>
+                    <p>Author: J.K. Rowling</p>
+                    <p>Borrows: 150 | Available</p>
+                </div>
+                <div class="book-item">
+                    <img src="https://picsum.photos/200/300?random=7" alt="The Hobbit Book Cover">
+                    <h3>The Hobbit</h3>
+                    <p>Author: J.R.R. Tolkien</p>
+                    <p>Borrows: 120 | Not Available (Next: Oct 18, 2025)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scoreboard Section -->
+        <section class="scoreboard">
+            <h2>Scoreboard</h2>
+            <p><strong>Your Points:</strong> 150</p>
+            <p><strong>Your Medal:</strong> Silver</p>
+            <p>Points: +10 for borrowing, +10 for on-time returns, -5 for late returns.</p>
+            <p><strong>Last Updated:</strong> October 13, 2025, 04:17 AM IST</p>
+            <div class="medal-circles">
+                <div class="medal-circle gold">
+                    <h3>Gold Medalists</h3>
+                    <ul>
+                        <li>UserA - 500 points</li>
+                        <li>UserB - 480 points</li>
+                        <li>UserC - 450 points</li>
+                        <li>UserD - 420 points</li>   
+                    </ul>
+                </div>
+                <div class="medal-circle silver">
+                    <h3>Silver Medalists</h3>
+                    <ul>
+                        <li>You - 150 points</li>
+                        <li>UserF - 140 points</li>
+                        <li>UserG - 130 points</li>
+                        <li>UserH - 120 points</li>
+                        <li>UserI - 110 points</li>
+                    </ul>
+                </div>
+                <div class="medal-circle bronze">
+                    <h3>Bronze Medalists</h3>
+                    <ul>
+                        <li>UserJ - 90 points</li>
+                        <li>UserK - 80 points</li>
+                        <li>UserL - 70 points</li>
+                        <li>UserM - 60 points</li>
+                        <li>UserN - 50 points</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Gradient -->
+    <div class="bottom-gradient"></div>
+
+    <footer>
+        <p>&copy; 2025 BorrowBuzz. All rights reserved.</p>
+        <ul>
+            <li><a href="#">Help & Support</a></li>
+            <li><a href="#">Terms</a></li>
+            <li><a href="#">Donate</a></li>
+        </ul>
+    </footer>
+
+    <!-- Galaxy Simulation -->
+    <div class="galaxy-simulation">
+        <div class="star star1"></div>
+        <div class="star star2"></div>
+        <div class="star star3"></div>
+        <div class="star star4"></div>
+        <div class="star star5"></div>
+        <div class="star star6"></div>
+        <div class="star star7"></div>
+        <div class="star star8"></div>
+        <div class="star star9"></div>
+        <div class="star star10"></div>
+        <div class="star star11"></div>
+        <div class="star star12"></div>
+        <div class="star star13"></div>
+        <div class="star star14"></div>
+        <div class="star star15"></div>
+        <div class="star star16"></div>
+        <div class="star star17"></div>
+        <div class="star star18"></div>
+        <div class="star star19"></div>
+        <div class="star star20"></div>
+        <div class="star star21"></div>
+        <div class="star star22"></div>
+        <div class="star star23"></div>
+        <div class="star star24"></div>
+        <div class="star star25"></div>
+        <div class="star star26"></div>
+        <div class="star star27"></div>
+        <div class="star star28"></div>
+        <div class="star star29"></div>
+        <div class="star star30"></div>
+        <div class="shooting-star shooting-star1"></div>
+        <div class="shooting-star shooting-star2"></div>
+        <div class="shooting-star shooting-star3"></div>
+        <div class="shooting-star shooting-star4"></div>
+        <div class="shooting-star shooting-star5"></div>
+    </div>
+
+    <script src="../js/scripts.js"></script>
+    <script>
+        function searchBooks() {
+            const query = document.getElementById('search-input').value;
+            if (query) {
+                window.location.href = 'search.html?query=' + encodeURIComponent(query);
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BorrowBuzz - Donate</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .donate-section, .donate-intro, .donate-form, .donate-perks, .donate-stats {
+            background-color: #000000;
+            color: #ffffff;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .donate-section:hover, .donate-intro:hover, .donate-form:hover, .donate-perks:hover, .donate-stats:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 12px rgba(255, 255, 255, 0.2);
+        }
+        .donate-form label, .donate-form input, .donate-form select, .donate-form textarea, .donate-form button {
+            background-color: #000000;
+            color: #ffffff;
+            border: 2px solid #ffffff;
+            padding: 10px;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 500px;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        .donate-form select option {
+            background-color: #000000;
+            color: #ffffff;
+        }
+        .donate-form button {
+            background-color: #1a1a1a;
+            cursor: pointer;
+            font-weight: bold;
+            padding: 12px;
+        }
+        .donate-form button:hover {
+            background-color: #333333;
+        }
+        .donate-perks ul {
+            list-style: none;
+            padding: 0;
+        }
+        .donate-perks li {
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+        .donate-stats .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .donate-stats .stat-item {
+            background-color: #1a1a1a;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            height: 150px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .donate-stats .stat-item i {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        .donate-stats .stat-item h4 {
+            font-size: 28px;
+            margin: 5px 0;
+        }
+        .donate-stats .stat-item p {
+            font-size: 16px;
+            margin: 0;
+        }
+
+        /* Cosmic Animations */
+        .cosmic-animation {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .star {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            animation: twinkle 2s infinite alternate;
+        }
+        .shooting-star {
+            position: absolute;
+            background: linear-gradient(to right, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.8));
+            width: 50px;
+            height: 2px;
+            animation: shoot 3s linear infinite;
+        }
+        @keyframes twinkle {
+            from { opacity: 0.3; }
+            to { opacity: 1; }
+        }
+        @keyframes shoot {
+            from { transform: translate(100vw, -100vh); opacity: 0; }
+            to { transform: translate(-100vw, 100vh); opacity: 1; }
+        }
+        /* Generate 30 stars and 5 shooting stars */
+        .cosmic-animation .star:nth-child(1) { width: 2px; height: 2px; top: 5%; left: 5%; animation-delay: 0s; }
+        .cosmic-animation .star:nth-child(2) { width: 3px; height: 3px; top: 15%; left: 20%; animation-delay: 0.5s; }
+        .cosmic-animation .star:nth-child(3) { width: 1px; height: 1px; top: 25%; left: 35%; animation-delay: 1s; }
+        .cosmic-animation .star:nth-child(4) { width: 4px; height: 4px; top: 10%; left: 50%; animation-delay: 0.3s; }
+        .cosmic-animation .star:nth-child(5) { width: 2px; height: 2px; top: 30%; left: 65%; animation-delay: 0.7s; }
+        .cosmic-animation .star:nth-child(6) { width: 3px; height: 3px; top: 40%; left: 10%; animation-delay: 0.9s; }
+        .cosmic-animation .star:nth-child(7) { width: 1px; height: 1px; top: 50%; left: 25%; animation-delay: 0.4s; }
+        .cosmic-animation .star:nth-child(8) { width: 2px; height: 2px; top: 60%; left: 40%; animation-delay: 0.6s; }
+        .cosmic-animation .star:nth-child(9) { width: 3px; height: 3px; top: 70%; left: 55%; animation-delay: 0.2s; }
+        .cosmic-animation .star:nth-child(10) { width: 4px; height: 4px; top: 80%; left: 70%; animation-delay: 0.8s; }
+        .cosmic-animation .star:nth-child(11) { width: 2px; height: 2px; top: 20%; left: 80%; animation-delay: 0.1s; }
+        .cosmic-animation .star:nth-child(12) { width: 3px; height: 3px; top: 35%; left: 15%; animation-delay: 0.5s; }
+        .cosmic-animation .star:nth-child(13) { width: 1px; height: 1px; top: 45%; left: 30%; animation-delay: 0.3s; }
+        .cosmic-animation .star:nth-child(14) { width: 4px; height: 4px; top: 55%; left: 45%; animation-delay: 0.7s; }
+        .cosmic-animation .star:nth-child(15) { width: 2px; height: 2px; top: 65%; left: 60%; animation-delay: 0.9s; }
+        .cosmic-animation .star:nth-child(16) { width: 3px; height: 3px; top: 75%; left: 75%; animation-delay: 0.4s; }
+        .cosmic-animation .star:nth-child(17) { width: 1px; height: 1px; top: 85%; left: 10%; animation-delay: 0.6s; }
+        .cosmic-animation .star:nth-child(18) { width: 2px; height: 2px; top: 5%; left: 90%; animation-delay: 0.2s; }
+        .cosmic-animation .star:nth-child(19) { width: 3px; height: 3px; top: 15%; left: 25%; animation-delay: 0.8s; }
+        .cosmic-animation .star:nth-child(20) { width: 4px; height: 4px; top: 25%; left: 40%; animation-delay: 0.1s; }
+        .cosmic-animation .star:nth-child(21) { width: 2px; height: 2px; top: 35%; left: 55%; animation-delay: 0.5s; }
+        .cosmic-animation .star:nth-child(22) { width: 3px; height: 3px; top: 45%; left: 70%; animation-delay: 0.3s; }
+        .cosmic-animation .star:nth-child(23) { width: 1px; height: 1px; top: 55%; left: 85%; animation-delay: 0.7s; }
+        .cosmic-animation .star:nth-child(24) { width: 4px; height: 4px; top: 65%; left: 20%; animation-delay: 0.9s; }
+        .cosmic-animation .star:nth-child(25) { width: 2px; height: 2px; top: 75%; left: 35%; animation-delay: 0.4s; }
+        .cosmic-animation .star:nth-child(26) { width: 3px; height: 3px; top: 85%; left: 50%; animation-delay: 0.6s; }
+        .cosmic-animation .star:nth-child(27) { width: 1px; height: 1px; top: 10%; left: 65%; animation-delay: 0.2s; }
+        .cosmic-animation .star:nth-child(28) { width: 2px; height: 2px; top: 20%; left: 80%; animation-delay: 0.8s; }
+        .cosmic-animation .star:nth-child(29) { width: 3px; height: 3px; top: 30%; left: 95%; animation-delay: 0.1s; }
+        .cosmic-animation .star:nth-child(30) { width: 4px; height: 4px; top: 40%; left: 5%; animation-delay: 0.5s; }
+        .cosmic-animation .shooting-star:nth-child(31) { top: 10%; left: 90%; animation-delay: 0s; }
+        .cosmic-animation .shooting-star:nth-child(32) { top: 30%; left: 70%; animation-delay: 1s; }
+        .cosmic-animation .shooting-star:nth-child(33) { top: 50%; left: 50%; animation-delay: 2s; }
+        .cosmic-animation .shooting-star:nth-child(34) { top: 70%; left: 30%; animation-delay: 0.5s; }
+        .cosmic-animation .shooting-star:nth-child(35) { top: 90%; left: 10%; animation-delay: 1.5s; }
+    </style>
+</head>
+<body>
+    <!-- Top Gradient -->
+    <div class="top-gradient"></div>
+
+    <header class="hero">
+        <div class="logo-container">
+            <img src="../images/logo.png" alt="BorrowBuzz Logo" class="logo-image">
+            <span class="slogan">Your Digital Gateway to the Library</span>
+            <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+        </div>
+        <nav class="top-nav">
+            <ul>
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="signup.html"><i class="fas fa-user-plus"></i> Sign Up</a></li>
+                <li><a href="admin-login.html"><i class="fas fa-user-shield"></i> Admin</a></li>
+                <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            </ul>
+        </nav>
+        <nav class="sidebar">
+            <ul>
+                <li><a href="subjects.html"><i class="fas fa-book"></i> Subject</a></li>
+                <li><a href="trending.html"><i class="fas fa-fire"></i> Trending</a></li>
+                <li><a href="top-borrowed.html"><i class="fas fa-chart-line"></i> Top Borrowed</a></li>
+                <li><a href="just-returned.html"><i class="fas fa-undo"></i> Just Returned</a></li>
+                <li><a href="competitive-exam.html"><i class="fas fa-graduation-cap"></i> Competitive Exam</a></li>
+                <li><a href="pyq.html"><i class="fas fa-question-circle"></i> PYQ (Previous Year Questions)</a></li>
+                <li><a href="professor-suggested.html"><i class="fas fa-user-tie"></i> Professor Suggested</a></li>
+                <li><a href="dashboard.html"><i class="fas fa-user"></i> My Account</a></li>
+                <li><a href="bookmarks.html"><i class="fas fa-bookmark"></i> Bookmarks</a></li>
+                <li><a href="just-borrowed.html"><i class="fas fa-hand-holding-heart"></i> Just Borrowed</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="content-container">
+        <h1 class="page-title">Donate a Book to BorrowBuzz</h1>
+        <p class="page-subtitle">Share Your Books with the Cosmic Community!</p>
+
+        <section class="donate-section">
+            <div class="cosmic-animation">
+                <div class="star" style="width: 2px; height: 2px; top: 5%; left: 5%; animation-delay: 0s;"></div>
+                <div class="star" style="width: 3px; height: 3px; top: 15%; left: 20%; animation-delay: 0.5s;"></div>
+                <div class="star" style="width: 1px; height: 1px; top: 25%; left: 35%; animation-delay: 1s;"></div>
+                <div class="star" style="width: 4px; height: 4px; top: 10%; left: 50%; animation-delay: 0.3s;"></div>
+                <div class="star" style="width: 2px; height: 2px; top: 30%; left: 65%; animation-delay: 0.7s;"></div>
+                <div class="star" style="width: 3px; height: 3px; top: 40%; left: 10%; animation-delay: 0.9s;"></div>
+                <div class="star" style="width: 1px; height: 1px; top: 50%; left: 25%; animation-delay: 0.4s;"></div>
+                <div class="star" style="width: 2px; height: 2px; top: 60%; left: 40%; animation-delay: 0.6s;"></div>
+                <div class="star" style="width: 3px; height: 3px; top: 70%; left: 55%; animation-delay: 0.2s;"></div>
+                <div class="star" style="width: 4px; height: 4px; top: 80%; left: 70%; animation-delay: 0.8s;"></div>
+                <div class="star" style="width: 2px; height: 2px; top: 20%; left: 80%; animation-delay: 0.1s;"></div>
+                <div class="star" style="width: 3px; height: 3px; top: 35%; left: 15%; animation-delay: 0.5s;"></div>
+                <div class="star" style="width: 1px; height: 1px; top: 45%; left: 30%; animation-delay: 0.3s;"></div>
+                <div class="star" style="width: 4px; height: 4px; top: 55%; left: 45%; animation-delay: 0.7s;"></div>
+                <div class="star" style="width: 2px; height: 2px; top: 65%; left: 60%; animation-delay: 0.9s;"></div>
+                <div class="star" style="width: 3px; height: 3px; top: 75%; left: 75%; animation-delay: 0.4s;"></div>
+                <div class="star" style="width: 1px; height: 1px; top: 85%; left: 10%; animation-delay: 0.6s;"></div>
+                <div class="star" style="width: 2px; height: 2px; top: 5%; left: 90%; animation-delay: 0.2s;"></div>
+                <div class="star" style="width: 3px; height: 3px; top: 15%; left: 25%; animation-delay: 0.8s;"></div>
+                <div class="star" style="width: 4px; height: 4px; top: 25%; left: 40%; animation-delay: 0.1s;"></div>
+                <div class="star" style="width: 2px; height: 2px; top: 35%; left: 55%; animation-delay: 0.5s;"></div>
+                <div class="star" style="width: 3px; height: 3px; top: 45%; left: 70%; animation-delay: 0.3s;"></div>
+                <div class="star" style="width: 1px; height: 1px; top: 55%; left: 85%; animation-delay: 0.7s;"></div>
+                <div class="star" style="width: 4px; height: 4px; top: 65%; left: 20%; animation-delay: 0.9s;"></div>
+                <div class="star" style="width: 2px; height: 2px; top: 75%; left: 35%; animation-delay: 0.4s;"></div>
+                <div class="star" style="width: 3px; height: 3px; top: 85%; left: 50%; animation-delay: 0.6s;"></div>
+                <div class="star" style="width: 1px; height: 1px; top: 10%; left: 65%; animation-delay: 0.2s;"></div>
+                <div class="star" style="width: 2px; height: 2px; top: 20%; left: 80%; animation-delay: 0.8s;"></div>
+                <div class="star" style="width: 3px; height: 3px; top: 30%; left: 95%; animation-delay: 0.1s;"></div>
+                <div class="star" style="width: 4px; height: 4px; top: 40%; left: 5%; animation-delay: 0.5s;"></div>
+                <div class="shooting-star" style="top: 10%; left: 90%; animation-delay: 0s;"></div>
+                <div class="shooting-star" style="top: 30%; left: 70%; animation-delay: 1s;"></div>
+                <div class="shooting-star" style="top: 50%; left: 50%; animation-delay: 2s;"></div>
+                <div class="shooting-star" style="top: 70%; left: 30%; animation-delay: 0.5s;"></div>
+                <div class="shooting-star" style="top: 90%; left: 10%; animation-delay: 1.5s;"></div>
+            </div>
+            <div class="donate-intro">
+                <p>Embark on a cosmic journey of giving! Donate your books to enrich our intergalactic library collection. Every book you share helps light up the universe for fellow readers and learners.</p>
+            </div>
+
+            <div class="donate-form">
+                <form id="donate-form" class="signup-form">
+                    <label for="book-title">Book Title:</label>
+                    <input type="text" id="book-title" placeholder="Enter book title" required>
+
+                    <label for="author">Author:</label>
+                    <input type="text" id="author" placeholder="Enter author name" required>
+
+                    <label for="condition">Condition:</label>
+                    <select id="condition" required>
+                        <option value="" disabled selected>Select Condition</option>
+                        <option value="new">New</option>
+                        <option value="like-new">Like New</option>
+                        <option value="good">Good</option>
+                        <option value="fair">Fair</option>
+                    </select>
+
+                    <label for="subject">Subject:</label>
+                    <select id="subject" required>
+                        <option value="" disabled selected>Select Subject</option>
+                        <option value="computer-science">Computer Science</option>
+                        <option value="electronics">Electronics</option>
+                        <option value="mechanical">Mechanical Engineering</option>
+                        <option value="chemical">Chemical Engineering</option>
+                        <option value="civil">Civil Engineering</option>
+                        <option value="electrical">Electrical Engineering</option>
+                        <option value="other">Other</option>
+                    </select>
+
+                    <label for="description">Description (Optional):</label>
+                    <textarea id="description" placeholder="Add details about the book..."></textarea>
+
+                    <button type="submit" class="action-btn">Submit Donation</button>
+                </form>
+            </div>
+
+            <div class="donate-perks">
+                <h3>Donation Perks</h3>
+                <ul>
+                    <li><i class="fas fa-book-open"></i> 1 Book: Cosmic Contributor Badge</li>
+                    <li><i class="fas fa-star"></i> 3 Books: Star Explorer Title + Thank You Note</li>
+                    <li><i class="fas fa-galaxy"></i> 5+ Books: Galaxy Guardian Status + Early Access to New Titles</li>
+                </ul>
+            </div>
+
+            <div class="donate-stats">
+                <h3>Our Impact</h3>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <i class="fas fa-book"></i>
+                        <h4>10,000+</h4>
+                        <p>Books Donated</p>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-users"></i>
+                        <h4>5,000+</h4>
+                        <p>Happy Readers</p>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-box-open"></i>
+                        <h4>2,000+</h4>
+                        <p>Donations Received</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Gradient -->
+    <div class="bottom-gradient"></div>
+
+    <footer>
+        <p>&copy; 2025 BorrowBuzz. All rights reserved.</p>
+        <ul>
+            <li><a href="#">Help & Support</a></li>
+            <li><a href="#">Terms</a></li>
+            <li><a href="#">Donate</a></li>
+        </ul>
+    </footer>
+
+    <!-- Galaxy Simulation -->
+    <div class="galaxy-simulation">
+        <div class="star star1"></div>
+        <div class="star star2"></div>
+        <div class="star star3"></div>
+        <div class="star star4"></div>
+        <div class="star star5"></div>
+        <div class="star star6"></div>
+        <div class="star star7"></div>
+        <div class="star star8"></div>
+        <div class="star star9"></div>
+        <div class="star star10"></div>
+        <div class="star star11"></div>
+        <div class="star star12"></div>
+        <div class="star star13"></div>
+        <div class="star star14"></div>
+        <div class="star star15"></div>
+        <div class="star star16"></div>
+        <div class="star star17"></div>
+        <div class="star star18"></div>
+        <div class="star star19"></div>
+        <div class="star star20"></div>
+        <div class="star star21"></div>
+        <div class="star star22"></div>
+        <div class="star star23"></div>
+        <div class="star star24"></div>
+        <div class="star star25"></div>
+        <div class="star star26"></div>
+        <div class="star star27"></div>
+        <div class="star star28"></div>
+        <div class="star star29"></div>
+        <div class="star star30"></div>
+        <div class="shooting-star shooting-star1"></div>
+        <div class="shooting-star shooting-star2"></div>
+        <div class="shooting-star shooting-star3"></div>
+        <div class="shooting-star shooting-star4"></div>
+        <div class="shooting-star shooting-star5"></div>
+    </div>
+
+    <script src="../js/scripts.js"></script>
+    <script>
+        document.getElementById('donate-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Thank you for your book donation! It will be reviewed by our team.');
+            document.getElementById('donate-form').reset();
+        });
+    </script>
+</body>
+</html>

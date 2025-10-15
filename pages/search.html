@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BorrowBuzz - Search</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .search-bar {
+            margin: 20px 0;
+            display: flex;
+            align-items: center;
+            max-width: 600px;
+        }
+        .search-bar input {
+            padding: 8px 12px;
+            border: 1px solid #070707;
+            border-radius: 5px 0 0 5px;
+            outline: none;
+            font-size: 14px;
+            flex: 1;
+        }
+        .search-bar button {
+            padding: 8px 12px;
+            border: 1px solid #ccc;
+            border-left: none;
+            border-radius: 0 5px 5px 0;
+            background-color: #865bcc;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .search-bar button:hover {
+            background-color: #d5d4d7;
+        }
+        .book-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .book-item {
+            background: #030000;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+        .book-item:hover {
+            transform: translateY(-5px);
+        }
+        .book-item img {
+            width: 150px;
+            height: 225px;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+        .book-item h3 {
+            margin: 10px 0 5px;
+            font-size: 18px;
+        }
+        .book-item p {
+            margin: 0;
+            color: #d9c9c9;
+        }
+        .book-item a {
+            display: inline-block;
+            margin-top: 10px;
+            color: #9370DB;
+            text-decoration: none;
+        }
+        .book-item a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Gradient -->
+    <div class="top-gradient"></div>
+
+    <header class="hero">
+        <div class="logo-container">
+            <img src="../images/logo.png" alt="BorrowBuzz Logo" class="logo-image">
+            <span class="slogan">Your Digital Gateway to the Library</span>
+            <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+        </div>
+        <nav class="top-nav">
+            <ul>
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="signup.html"><i class="fas fa-user-plus"></i> Sign Up</a></li>
+                <li><a href="admin-login.html"><i class="fas fa-user-shield"></i> Admin</a></li>
+                <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            </ul>
+        </nav>
+        <nav class="sidebar">
+            <ul>
+                <li><a href="subjects.html"><i class="fas fa-book"></i> Subject</a></li>
+                <li><a href="trending.html"><i class="fas fa-fire"></i> Trending</a></li>
+                <li><a href="top-borrowed.html"><i class="fas fa-chart-line"></i> Top Borrowed</a></li>
+                <li><a href="just-returned.html"><i class="fas fa-undo"></i> Just Returned</a></li>
+                <li><a href="competitive-exam.html"><i class="fas fa-graduation-cap"></i> Competitive Exam</a></li>
+                <li><a href="pyq.html"><i class="fas fa-question-circle"></i> PYQ (Previous Year Questions)</a></li>
+                <li><a href="professor-suggested.html"><i class="fas fa-user-tie"></i> Professor Suggested</a></li>
+                <li><a href="dashboard.html"><i class="fas fa-user"></i> My Account</a></li>
+                <li><a href="bookmarks.html"><i class="fas fa-bookmark"></i> Bookmarks</a></li>
+                <li><a href="just-borrowed.html"><i class="fas fa-hand-holding-heart"></i> Just Borrowed</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="content-container">
+        <h1 class="page-title">Search Results</h1>
+        <p class="page-subtitle">Books and pages matching your query</p>
+        <div class="search-bar">
+            <input type="text" id="search-input" placeholder="Search...">
+            <button onclick="searchSite()"><i class="fas fa-search"></i></button>
+        </div>
+        <section class="trending-books">
+            <div class="book-list" id="search-results">
+                <!-- Book results will be populated here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Gradient -->
+    <div class="bottom-gradient"></div>
+
+    <footer>
+        <p>&copy; 2025 BorrowBuzz. All rights reserved.</p>
+        <ul>
+            <li><a href="#">Help & Support</a></li>
+            <li><a href="#">Terms</a></li>
+            <li><a href="#">Donate</a></li>
+        </ul>
+    </footer>
+
+    <!-- Galaxy Simulation -->
+    <div class="galaxy-simulation">
+        <div class="star star1"></div>
+        <div class="star star2"></div>
+        <div class="star star3"></div>
+        <div class="star star4"></div>
+        <div class="star star5"></div>
+        <div class="star star6"></div>
+        <div class="star star7"></div>
+        <div class="star star8"></div>
+        <div class="star star9"></div>
+        <div class="star star10"></div>
+        <div class="star star11"></div>
+        <div class="star star12"></div>
+        <div class="star star13"></div>
+        <div class="star star14"></div>
+        <div class="star star15"></div>
+        <div class="star star16"></div>
+        <div class="star star17"></div>
+        <div class="star star18"></div>
+        <div class="star star19"></div>
+        <div class="star star20"></div>
+        <div class="star star21"></div>
+        <div class="star star22"></div>
+        <div class="star star23"></div>
+        <div class="star star24"></div>
+        <div class="star star25"></div>
+        <div class="star star26"></div>
+        <div class="star star27"></div>
+        <div class="star star28"></div>
+        <div class="star star29"></div>
+        <div class="star star30"></div>
+        <div class="shooting-star shooting-star1"></div>
+        <div class="shooting-star shooting-star2"></div>
+        <div class="shooting-star shooting-star3"></div>
+        <div class="shooting-star shooting-star4"></div>
+        <div class="shooting-star shooting-star5"></div>
+    </div>
+
+    <script src="../js/scripts.js"></script>
+    <script>
+        const books = [
+            {title: "Python Crash Course", author: "Eric Matthes", slug: "python-crash-course", image: "https://picsum.photos/200/300?random=29"},
+            {title: "Deep Learning", author: "Ian Goodfellow et al.", slug: "deep-learning", image: "https://picsum.photos/200/300?random=1"},
+            {title: "Introduction to Algorithms", author: "Thomas H. Cormen", slug: "introduction-to-algorithms", image: "https://picsum.photos/200/300?random=2"},
+            {title: "Electric Machines", author: "D.P. Kothari", slug: "electric-machines", image: "https://picsum.photos/200/300?random=3"},
+            {title: "Strength of Materials", author: "R.K. Rajput", slug: "strength-of-materials", image: "https://picsum.photos/200/300?random=4"},
+            {title: "Digital Signal Processing", author: "John G. Proakis", slug: "digital-signal-processing", image: "https://picsum.photos/200/300?random=5"},
+            {title: "Advanced Engineering Mathematics", author: "Erwin Kreyszig", slug: "advanced-engineering-mathematics", image: "https://picsum.photos/200/300?random=6"},
+            {title: "Data Structures and Algorithms in Java", author: "Michael T. Goodrich", slug: "data-structures-and-algorithms-in-java", image: "https://picsum.photos/200/300?random=7"},
+            {title: "Thermodynamics: An Engineering Approach", author: "Yunus A. Cengel", slug: "thermodynamics-an-engineering-approach", image: "https://picsum.photos/200/300?random=8"},
+            {title: "Control Systems Engineering", author: "Norman S. Nise", slug: "control-systems-engineering", image: "https://picsum.photos/200/300?random=9"},
+            {title: "Digital Logic and Computer Design", author: "M. Morris Mano", slug: "digital-logic-and-computer-design", image: "https://picsum.photos/200/300?random=10"},
+            {title: "Fluid Mechanics", author: "Frank M. White", slug: "fluid-mechanics", image: "https://picsum.photos/200/300?random=11"},
+            {title: "Heat and Mass Transfer", author: "Yunus A. Cengel", slug: "heat-and-mass-transfer", image: "https://picsum.photos/200/300?random=12"},
+            {title: "Embedded Systems: Introduction", author: "Robert Oshana", slug: "embedded-systems-introduction", image: "https://picsum.photos/200/300?random=13"},
+            {title: "Operations Research: Applications", author: "Hamdy A. Taha", slug: "operations-research-applications", image: "https://picsum.photos/200/300?random=14"},
+            {title: "Database System Concepts", author: "Abraham Silberschatz", slug: "database-system-concepts", image: "https://picsum.photos/200/300?random=15"},
+            {title: "Engineering Mechanics: Dynamics", author: "R.C. Hibbeler", slug: "engineering-mechanics-dynamics", image: "https://picsum.photos/200/300?random=16"},
+            {title: "Microelectronic Circuits", author: "Adel S. Sedra", slug: "microelectronic-circuits", image: "https://picsum.photos/200/300?random=17"},
+            {title: "Algorithms", author: "Robert Sedgewick", slug: "algorithms", image: "https://picsum.photos/200/300?random=18"},
+            {title: "Shigley's Mechanical Engineering Design", author: "Richard G. Budynas", slug: "shigleys-mechanical-engineering-design", image: "https://picsum.photos/200/300?random=19"},
+            {title: "Structural Analysis", author: "R.C. Hibbeler", slug: "structural-analysis", image: "https://picsum.photos/200/300?random=20"},
+            {title: "Power System Analysis", author: "John J. Grainger", slug: "power-system-analysis", image: "https://picsum.photos/200/300?random=21"},
+            {title: "Chemical Reaction Engineering", author: "Octave Levenspiel", slug: "chemical-reaction-engineering", image: "https://picsum.photos/200/300?random=22"},
+            {title: "The Martian", author: "Andy Weir", slug: "the-martian", image: "https://picsum.photos/200/300?random=23"},
+            {title: "Dune", author: "Frank Herbert", slug: "dune", image: "https://picsum.photos/200/300?random=24"},
+            {title: "1984", author: "George Orwell", slug: "1984", image: "https://picsum.photos/200/300?random=25"},
+            {title: "Organic Chemistry", author: "Paula Yurkanis Bruice", slug: "organic-chemistry", image: "https://picsum.photos/200/300?random=26"},
+            {title: "Harry Potter and the Philosopher's Stone", author: "J.K. Rowling", slug: "harry-potter-and-the-philosophers-stone", image: "https://picsum.photos/200/300?random=27"},
+            {title: "The Hobbit", author: "J.R.R. Tolkien", slug: "the-hobbit", image: "https://picsum.photos/200/300?random=28"}
+        ];
+
+        function searchSite() {
+            const query = document.getElementById('search-input').value.toLowerCase();
+            const resultsContainer = document.getElementById('search-results');
+            resultsContainer.innerHTML = '';
+
+            books.forEach(book => {
+                if (book.title.toLowerCase().includes(query) || book.author.toLowerCase().includes(query)) {
+                    const item = document.createElement('div');
+                    item.className = 'book-item';
+                    item.innerHTML = `
+                        <img src="${book.image}" alt="${book.title} Book Cover">
+                        <h3>${book.title}</h3>
+                        <p class="book-author">By ${book.author}</p>
+                        <a href="${book.slug}.html">View Details</a>
+                    `;
+                    resultsContainer.appendChild(item);
+                }
+            });
+
+            if (resultsContainer.innerHTML === '') {
+                resultsContainer.innerHTML = '<p>No results found.</p>';
+            }
+
+            // Update URL with query parameter
+            window.history.pushState({}, '', `?query=${encodeURIComponent(query)}`);
+        }
+
+        // Run search on load if query in URL
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const query = urlParams.get('query');
+            if (query) {
+                document.getElementById('search-input').value = query;
+                searchSite();
+            }
+        };
+    </script>
+</body>
+</html>

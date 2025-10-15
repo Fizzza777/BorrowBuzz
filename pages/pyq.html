@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BorrowBuzz - PYQ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Top Gradient -->
+    <div class="top-gradient"></div>
+
+    <header class="hero">
+        <div class="logo-container">
+            <img src="../images/logo.png" alt="BorrowBuzz Logo" class="logo-image">
+            <span class="slogan">Your Digital Gateway to the Library</span>
+            <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+        </div>
+        <nav class="top-nav">
+            <ul>
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="signup.html"><i class="fas fa-user-plus"></i> Sign Up</a></li>
+                <li><a href="admin-login.html"><i class="fas fa-user-shield"></i> Admin</a></li>
+                <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="#" id="logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </nav>
+        <nav class="sidebar">
+            <ul>
+                <li><a href="subjects.html"><i class="fas fa-book"></i> Subject</a></li>
+                <li><a href="trending.html"><i class="fas fa-fire"></i> Trending</a></li>
+                <li><a href="top-borrowed.html"><i class="fas fa-chart-line"></i> Top Borrowed</a></li>
+                <li><a href="just-returned.html"><i class="fas fa-undo"></i> Just Returned</a></li>
+                <li><a href="competitive-exam.html"><i class="fas fa-graduation-cap"></i> Competitive Exam</a></li>
+                <li><a href="pyq.html" class="active"><i class="fas fa-question-circle"></i> PYQ (Previous Year Questions)</a></li>
+                <li><a href="professor-suggested.html"><i class="fas fa-user-tie"></i> Professor Suggested</a></li>
+                <li><a href="dashboard.html"><i class="fas fa-user"></i> My Account</a></li>
+                <li><a href="bookmarks.html"><i class="fas fa-bookmark"></i> Bookmarks</a></li>
+                <li><a href="just-borrowed.html"><i class="fas fa-hand-holding-heart"></i> Just Borrowed</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="content-container">
+        <h1 class="page-title">Previous Year Questions (PYQ)</h1>
+        <p class="page-subtitle">Past exam papers and solutions for engineering courses</p>
+        <section class="trending-books">
+            <div class="book-list" id="pyq-list">
+                <!-- Default PYQs -->
+                <div class="book-item">
+                    <div class="pyq-card">
+                        <div class="pyq-icon"><i class="fas fa-file-alt"></i></div>
+                        <h3>Computer Science & Engineering</h3>
+                        <p>Semester-wise question papers with detailed solutions</p>
+                        <ul class="pyq-list">
+                            <li><a href="#">Data Structures & Algorithms - Sem 3 (2024)</a></li>
+                            <li><a href="#">Database Management Systems - Sem 5 (2023)</a></li>
+                            <li><a href="#">Computer Networks - Sem 6 (2022)</a></li>
+                            <li><a href="#">Software Engineering - Sem 7 (2021)</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="book-item">
+                    <div class="pyq-card">
+                        <div class="pyq-icon"><i class="fas fa-plug"></i></div>
+                        <h3>Electronics & Communication</h3>
+                        <p>Previous year circuit theory and communication papers</p>
+                        <ul class="pyq-list">
+                            <li><a href="#">Digital Electronics - Sem 3 (2024)</a></li>
+                            <li><a href="#">Signals & Systems - Sem 4 (2023)</a></li>
+                            <li><a href="#">VLSI Design - Sem 6 (2022)</a></li>
+                            <li><a href="#">Wireless Communication - Sem 7 (2021)</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="book-item">
+                    <div class="pyq-card">
+                        <div class="pyq-icon"><i class="fas fa-cog"></i></div>
+                        <h3>Mechanical Engineering</h3>
+                        <p>Machine design and thermodynamics exam archives</p>
+                        <ul class="pyq-list">
+                            <li><a href="#">Strength of Materials - Sem 3 (2024)</a></li>
+                            <li><a href="#">Fluid Mechanics - Sem 4 (2023)</a></li>
+                            <li><a href="#">Heat Transfer - Sem 5 (2022)</a></li>
+                            <li><a href="#">Manufacturing Process - Sem 6 (2021)</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="book-item">
+                    <div class="pyq-card">
+                        <div class="pyq-icon"><i class="fas fa-industry"></i></div>
+                        <h3>Civil Engineering</h3>
+                        <p>Structural analysis and geotechnical engineering papers</p>
+                        <ul class="pyq-list">
+                            <li><a href="#">Structural Analysis - Sem 4 (2024)</a></li>
+                            <li><a href="#">Geotechnical Engineering - Sem 5 (2023)</a></li>
+                            <li><a href="#">RCC Design - Sem 6 (2022)</a></li>
+                            <li><a href="#">Transportation Engineering - Sem 7 (2021)</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="book-item">
+                    <div class="pyq-card">
+                        <div class="pyq-icon"><i class="fas fa-bolt"></i></div>
+                        <h3>Electrical Engineering</h3>
+                        <p>Power systems and control engineering question banks</p>
+                        <ul class="pyq-list">
+                            <li><a href="#">Electrical Machines - Sem 3 (2024)</a></li>
+                            <li><a href="#">Power Systems - Sem 5 (2023)</a></li>
+                            <li><a href="#">Control Systems - Sem 6 (2022)</a></li>
+                            <li><a href="#">Digital Electronics - Sem 4 (2021)</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="book-item">
+                    <div class="pyq-card">
+                        <div class="pyq-icon"><i class="fas fa-flask"></i></div>
+                        <h3>Chemical Engineering</h3>
+                        <p>Process control and reaction engineering exam papers</p>
+                        <ul class="pyq-list">
+                            <li><a href="#">Chemical Reaction Engineering - Sem 5 (2024)</a></li>
+                            <li><a href="#">Process Control - Sem 6 (2023)</a></li>
+                            <li><a href="#">Mass Transfer - Sem 7 (2022)</a></li>
+                            <li><a href="#">Heat Transfer - Sem 4 (2021)</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <!-- Dynamic PYQs will be appended here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Gradient -->
+    <div class="bottom-gradient"></div>
+
+    <footer>
+        <p>&copy; 2025 BorrowBuzz. All rights reserved.</p>
+        <ul>
+            <li><a href="#">Help & Support</a></li>
+            <li><a href="#">Terms</a></li>
+            <li><a href="#">Donate</a></li>
+        </ul>
+    </footer>
+
+    <!-- Galaxy Simulation -->
+    <div class="galaxy-simulation">
+        <div class="star star1"></div>
+        <div class="star star2"></div>
+        <div class="star star3"></div>
+        <div class="star star4"></div>
+        <div class="star star5"></div>
+        <div class="star star6"></div>
+        <div class="star star7"></div>
+        <div class="star star8"></div>
+        <div class="star star9"></div>
+        <div class="star star10"></div>
+        <div class="star star11"></div>
+        <div class="star star12"></div>
+        <div class="star star13"></div>
+        <div class="star star14"></div>
+        <div class="star star15"></div>
+        <div class="star star16"></div>
+        <div class="star star17"></div>
+        <div class="star star18"></div>
+        <div class="star star19"></div>
+        <div class="star star20"></div>
+        <div class="star star21"></div>
+        <div class="star star22"></div>
+        <div class="star star23"></div>
+        <div class="star star24"></div>
+        <div class="star star25"></div>
+        <div class="star star26"></div>
+        <div class="star star27"></div>
+        <div class="star star28"></div>
+        <div class="star star29"></div>
+        <div class="star star30"></div>
+        <div class="shooting-star shooting-star1"></div>
+        <div class="shooting-star shooting-star2"></div>
+        <div class="shooting-star shooting-star3"></div>
+        <div class="shooting-star shooting-star4"></div>
+        <div class="shooting-star shooting-star5"></div>
+    </div>
+
+    <script src="../js/scripts.js"></script>
+    <script>
+        function loadPyqs() {
+            const pyqs = JSON.parse(localStorage.getItem('pyqs')) || [];
+            const list = document.getElementById('pyq-list');
+            pyqs.forEach(pyq => {
+                const item = document.createElement('div');
+                item.className = 'book-item';
+                item.innerHTML = `
+                    <div class="pyq-card">
+                        <div class="pyq-icon"><i class="fas fa-file-alt"></i></div>
+                        <h3>${pyq.subject}</h3>
+                        <p>${pyq.dept}</p>
+                        <ul class="pyq-list">
+                            <li><a href="${pyq.link}">${pyq.subject} - Sem ${pyq.semester} (${pyq.year})</a></li>
+                        </ul>
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        loadPyqs();
+    </script>
+</body>
+</html>

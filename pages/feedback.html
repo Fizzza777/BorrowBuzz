@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BorrowBuzz - Feedback</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .feedback-section, .feedback-intro, .feedback-form, .feedback-cloud {
+            background: linear-gradient(135deg, rgba(30, 30, 30, 0.9), rgba(50, 50, 50, 0.8));
+            color: #f0f0f0;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            margin: 20px auto;
+            max-width: 800px;
+            transition: transform 0.3s ease;
+        }
+        .feedback-section:hover {
+            transform: translateY(-5px);
+        }
+        .feedback-form label {
+            font-size: 18px;
+            margin-bottom: 10px;
+            display: block;
+            color: #e0e0e0;
+        }
+        .feedback-form select, .feedback-form textarea {
+            background-color: #2a2a2a;
+            color: #ffffff;
+            border: 2px solid #a878d1;
+            border-radius: 8px;
+            padding: 10px;
+            width: 100%;
+            font-size: 16px;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+        .feedback-form select:focus, .feedback-form textarea:focus {
+            border-color: #7b68ee;
+            box-shadow: 0 0 8px rgba(123, 104, 238, 0.5);
+            outline: none;
+        }
+        .feedback-form textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+        .feedback-form button {
+            background-color: #a878d1;
+            color: #ffffff;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 18px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+        }
+        .feedback-form button:hover {
+            background-color: #825ca1;
+            transform: scale(1.05);
+        }
+        .satisfaction-slider {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .satisfaction-slider input[type="range"] {
+            width: 100%;
+            accent-color: #a878d1;
+            cursor: pointer;
+        }
+        .satisfaction-slider span {
+            font-size: 18px;
+            font-weight: bold;
+            color: #7b68ee;
+        }
+        .feedback-cloud {
+            text-align: center;
+        }
+        .word-cloud {
+            background-color: #2a2a2a;
+            border: 2px solid #a878d1;
+            border-radius: 8px;
+            padding: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+        }
+        .word-cloud span {
+            font-size: 16px;
+            color: #e0e0e0;
+            padding: 5px 10px;
+            border-radius: 5px;
+            background: rgba(123, 104, 238, 0.2);
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+        .word-cloud span:hover {
+            transform: scale(1.2);
+            color: #7b68ee;
+        }
+        .word-cloud span:nth-child(odd) {
+            font-size: 18px;
+        }
+        .word-cloud span:nth-child(even) {
+            font-size: 14px;
+        }
+        .char-counter {
+            text-align: right;
+            color: #e0e0e0;
+            font-size: 14px;
+            margin-top: 5px;
+        }
+        .form-success {
+            display: none;
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 20px;
+            animation: fadeIn 0.5s ease;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Gradient -->
+    <div class="top-gradient"></div>
+
+    <header class="hero">
+        <div class="logo-container">
+            <img src="../images/logo.png" alt="BorrowBuzz Logo" class="logo-image">
+            <span class="slogan">Your Digital Gateway to the Library</span>
+            <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+        </div>
+        <nav class="top-nav">
+            <ul>
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="signup.html"><i class="fas fa-user-plus"></i> Sign Up</a></li>
+                <li><a href="admin-login.html"><i class="fas fa-user-shield"></i> Admin</a></li>
+                <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            </ul>
+        </nav>
+        <nav class="sidebar">
+            <ul>
+                <li><a href="subjects.html"><i class="fas fa-book"></i> Subject</a></li>
+                <li><a href="trending.html"><i class="fas fa-fire"></i> Trending</a></li>
+                <li><a href="top-borrowed.html"><i class="fas fa-chart-line"></i> Top Borrowed</a></li>
+                <li><a href="just-returned.html"><i class="fas fa-undo"></i> Just Returned</a></li>
+                <li><a href="competitive-exam.html"><i class="fas fa-graduation-cap"></i> Competitive Exam</a></li>
+                <li><a href="pyq.html"><i class="fas fa-question-circle"></i> PYQ (Previous Year Questions)</a></li>
+                <li><a href="professor-suggested.html"><i class="fas fa-user-tie"></i> Professor Suggested</a></li>
+                <li><a href="dashboard.html"><i class="fas fa-user"></i> My Account</a></li>
+                <li><a href="bookmarks.html"><i class="fas fa-bookmark"></i> Bookmarks</a></li>
+                <li><a href="just-borrowed.html"><i class="fas fa-hand-holding-heart"></i> Just Borrowed</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="content-container">
+        <h1 class="page-title">Send Us Your Feedback</h1>
+        <p class="page-subtitle">Help Shape Our Library Universe!</p>
+
+        <section class="feedback-section">
+            <div class="feedback-intro">
+                <p>Your voice echoes across the cosmos! Share your ideas, suggestions, or concerns to help us improve BorrowBuzz. Together, we'll make this library a true star in the digital galaxy.</p>
+            </div>
+
+            <div class="feedback-form">
+                <form id="feedback-form" class="signup-form">
+                    <label for="category">Feedback Category:</label>
+                    <select id="category" required>
+                        <option value="" disabled selected>Select Category</option>
+                        <option value="bug">Report a Bug</option>
+                        <option value="feature">Suggest a Feature</option>
+                        <option value="general">General Feedback</option>
+                        <option value="complaint">Complaint</option>
+                    </select>
+
+                    <label for="satisfaction">Satisfaction Level:</label>
+                    <div class="satisfaction-slider">
+                        <input type="range" id="satisfaction" min="1" max="10" value="5">
+                        <span id="satisfaction-value">5</span> / 10
+                    </div>
+
+                    <label for="feedback-text">Your Feedback:</label>
+                    <textarea id="feedback-text" placeholder="Tell us what's on your mind..." maxlength="500"></textarea>
+                    <div class="char-counter"><span id="char-count">0</span>/500 characters</div>
+
+                    <button type="submit" class="action-btn">Transmit Feedback</button>
+                    <div class="form-success" id="form-success">Thank you for your feedback! We've received it and will review it soon.</div>
+                </form>
+            </div>
+
+            <div class="feedback-cloud">
+                <h3>Feedback Word Cloud</h3>
+                <p>Based on recent submissions - bigger words mean more mentions!</p>
+                <div class="word-cloud">
+                    <span>Great</span>
+                    <span>Easy</span>
+                    <span>Helpful</span>
+                    <span>Improve</span>
+                    <span>Search</span>
+                    <span>Fast</span>
+                    <span>Navigation</span>
+                    <span>Books</span>
+                    <span>Amazing</span>
+                    <span>Support</span>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Gradient -->
+    <div class="bottom-gradient"></div>
+
+    <footer>
+        <p>&copy; 2025 BorrowBuzz. All rights reserved.</p>
+        <ul>
+            <li><a href="#">Help & Support</a></li>
+            <li><a href="#">Terms</a></li>
+            <li><a href="#">Donate</a></li>
+        </ul>
+    </footer>
+
+    <!-- Galaxy Simulation -->
+    <div class="galaxy-simulation">
+        <div class="star star1"></div>
+        <div class="star star2"></div>
+        <div class="star star3"></div>
+        <div class="star star4"></div>
+        <div class="star star5"></div>
+        <div class="star star6"></div>
+        <div class="star star7"></div>
+        <div class="star star8"></div>
+        <div class="star star9"></div>
+        <div class="star star10"></div>
+        <div class="star star11"></div>
+        <div class="star star12"></div>
+        <div class="star star13"></div>
+        <div class="star star14"></div>
+        <div class="star star15"></div>
+        <div class="star star16"></div>
+        <div class="star star17"></div>
+        <div class="star star18"></div>
+        <div class="star star19"></div>
+        <div class="star star20"></div>
+        <div class="star star21"></div>
+        <div class="star star22"></div>
+        <div class="star star23"></div>
+        <div class="star star24"></div>
+        <div class="star star25"></div>
+        <div class="star star26"></div>
+        <div class="star star27"></div>
+        <div class="star star28"></div>
+        <div class="star star29"></div>
+        <div class="star star30"></div>
+        <div class="shooting-star shooting-star1"></div>
+        <div class="shooting-star shooting-star2"></div>
+        <div class="shooting-star shooting-star3"></div>
+        <div class="shooting-star shooting-star4"></div>
+        <div class="shooting-star shooting-star5"></div>
+    </div>
+
+    <script src="../js/scripts.js"></script>
+    <script>
+        // Update satisfaction slider value in real-time
+        const satisfactionSlider = document.getElementById('satisfaction');
+        const satisfactionValue = document.getElementById('satisfaction-value');
+        satisfactionSlider.addEventListener('input', () => {
+            satisfactionValue.textContent = satisfactionSlider.value;
+        });
+
+        // Update character counter for textarea
+        const feedbackText = document.getElementById('feedback-text');
+        const charCount = document.getElementById('char-count');
+        feedbackText.addEventListener('input', () => {
+            charCount.textContent = feedbackText.value.length;
+        });
+
+        // Handle form submission
+        const feedbackForm = document.getElementById('feedback-form');
+        const formSuccess = document.getElementById('form-success');
+        feedbackForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            formSuccess.style.display = 'block';
+            setTimeout(() => {
+                formSuccess.style.display = 'none';
+                feedbackForm.reset();
+                satisfactionValue.textContent = '5';
+                charCount.textContent = '0';
+            }, 3000);
+        });
+    </script>
+</body>
+</html>

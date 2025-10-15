@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BorrowBuzz - Python Crash Course</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .book-details-container {
+            display: flex;
+            max-width: 1200px;
+            margin: 20px auto;
+            gap: 30px;
+        }
+        .book-cover {
+            width: 200px;
+            height: 300px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .book-info {
+            flex: 1;
+        }
+        .book-title {
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        .book-author {
+            font-size: 18px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        .book-rating {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        .stars {
+            color: #FFD700;
+            font-size: 20px;
+            margin-right: 10px;
+        }
+        .rating-score {
+            font-weight: bold;
+            margin-right: 20px;
+        }
+        .review-count {
+            color: #666;
+        }
+        .availability {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        .book-description {
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+        .book-stats {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 25px;
+        }
+        .stat-item {
+            text-align: center;
+        }
+        .stat-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #9370DB;
+        }
+        .stat-label {
+            color: #666;
+            font-size: 14px;
+        }
+        .reviews-section {
+            margin-top: 40px;
+        }
+        .reviews-section h2 {
+            margin-bottom: 20px;
+        }
+        .review-item {
+            border-bottom: 1px solid #eee;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+        .review-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .review-author {
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .review-date {
+            color: #666;
+            font-size: 14px;
+        }
+        .review-rating {
+            color: #FFD700;
+            margin-right: 10px;
+        }
+        .review-text {
+            line-height: 1.5;
+        }
+        .borrow-btn {
+            background-color: #9370DB;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+        .borrow-btn:hover {
+            background-color: #7B68EE;
+        }
+        .more-books-section {
+            margin: 40px auto;
+            max-width: 1200px;
+        }
+        .more-books-section h2 {
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+        .more-books-list {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .more-books-item {
+            text-align: center;
+            width: 150px;
+        }
+        .more-books-item img {
+            width: 120px;
+            height: 180px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .more-books-item h3 {
+            font-size: 16px;
+            margin-top: 10px;
+            color: #f7e9e9;
+        }
+        .search-bar {
+            position: absolute;
+            top: 20px;
+            right: 50px; /* Adjusted from 20px to 50px to shift left */
+            display: flex;
+            align-items: center;
+        }
+        .search-bar input {
+            padding: 5px;
+            border: 1px solid #050101;
+            border-radius: 5px 0 0 5px;
+            outline: none;
+        }
+        .search-bar button {
+            padding: 5px 10px;
+            border: 1px solid #000000;
+            border-left: none;
+            border-radius: 0 5px 5px 0;
+            background-color: #a878d1;
+            cursor: pointer;
+        }
+        .search-bar button:hover {
+            background-color: #825ca1;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Gradient -->
+    <div class="top-gradient"></div>
+
+    <header class="hero">
+        <div class="logo-container">
+            <img src="../images/logo.png" alt="BorrowBuzz Logo" class="logo-image">
+            <span class="slogan">Your Digital Gateway to the Library</span>
+            <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+        </div>
+        <nav class="top-nav">
+            <ul>
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="signup.html"><i class="fas fa-user-plus"></i> Sign Up</a></li>
+                <li><a href="admin-login.html"><i class="fas fa-user-shield"></i> Admin</a></li>
+                <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+            </ul>
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Search books...">
+                <button onclick="searchBooks()"><i class="fas fa-search"></i></button>
+            </div>
+        </nav>
+        <nav class="sidebar">
+            <ul>
+                <li><a href="subjects.html"><i class="fas fa-book"></i> Subject</a></li>
+                <li><a href="trending.html"><i class="fas fa-fire"></i> Trending</a></li>
+                <li><a href="top-borrowed.html"><i class="fas fa-chart-line"></i> Top Borrowed</a></li>
+                <li><a href="just-returned.html"><i class="fas fa-undo"></i> Just Returned</a></li>
+                <li><a href="competitive-exam.html"><i class="fas fa-graduation-cap"></i> Competitive Exam</a></li>
+                <li><a href="pyq.html"><i class="fas fa-question-circle"></i> PYQ (Previous Year Questions)</a></li>
+                <li><a href="professor-suggested.html"><i class="fas fa-user-tie"></i> Professor Suggested</a></li>
+                <li><a href="dashboard.html"><i class="fas fa-user"></i> My Account</a></li>
+                <li><a href="bookmarks.html"><i class="fas fa-bookmark"></i> Bookmarks</a></li>
+                <li><a href="just-borrowed.html"><i class="fas fa-hand-holding-heart"></i> Just Borrowed</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="content-container">
+        <div class="book-details-container">
+            <img src="https://picsum.photos/200/300?random=12" alt="Python Crash Course Book Cover" class="book-cover">
+
+            <div class="book-info">
+                <h1 class="book-title">Python Crash Course</h1>
+                <p class="book-author">by Eric Matthes</p>
+
+                <div class="book-rating">
+                    <div class="stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <span class="rating-score">4.7 out of 5</span>
+                    <span class="review-count">1,247 ratings</span>
+                </div>
+
+                <div class="availability">Available for Borrow</div>
+
+                <button class="borrow-btn" onclick="borrowBook()">Borrow Now</button>
+
+                <p class="book-description">
+                    Python Crash Course is a fast-paced, thorough introduction to Python programming that will have you writing programs, solving computational problems, and creating games in no time. You'll start with the basics and then move on to more advanced topics like data visualization, web apps, and machine learning.
+                </p>
+
+                <div class="book-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">89</div>
+                        <div class="stat-label">Borrows</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">1,247</div>
+                        <div class="stat-label">Ratings</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">456</div>
+                        <div class="stat-label">Reviews</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">2023</div>
+                        <div class="stat-label">Year</div>
+                    </div>
+                </div>
+
+                <div class="next-availability">
+                    <h3>Next Availability</h3>
+                    <p>If all copies are borrowed, your position in queue: <strong>3</strong></p>
+                    <p>Estimated return date: <strong>October 23, 2025</strong></p>
+                </div>
+            </div>
+        </div>
+
+        <section class="reviews-section">
+            <h2>Customer Reviews</h2>
+            <div class="review-item">
+                <div class="review-header">
+                    <span class="review-author">CodeMaster87</span>
+                    <span class="review-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </span>
+                    <span class="review-date">October 10, 2025</span>
+                </div>
+                <p class="review-text">"This book is perfect for beginners! The projects kept me engaged and I learned Python basics in just a week. Highly recommend for anyone starting their coding journey."</p>
+            </div>
+
+            <div class="review-item">
+                <div class="review-header">
+                    <span class="review-author">PythonNewbie</span>
+                    <span class="review-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                    </span>
+                    <span class="review-date">October 5, 2025</span>
+                </div>
+                <p class="review-text">"Great introduction, but some sections could use more explanation. The game projects at the end were fun though! Good value for learning Python quickly."</p>
+            </div>
+
+            <div class="review-item">
+                <div class="review-header">
+                    <span class="review-author">DataScientistPro</span>
+                    <span class="review-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </span>
+                    <span class="review-date">September 28, 2025</span>
+                </div>
+                <p class="review-text">"As someone with prior programming experience, this was a solid refresher. The data visualization chapter is particularly useful for data science beginners. Excellent resource!"</p>
+            </div>
+
+            <div class="review-item">
+                <div class="review-header">
+                    <span class="review-author">StudentCoder</span>
+                    <span class="review-rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="far fa-star"></i>
+                        <i class="far fa-star"></i>
+                    </span>
+                    <span class="review-date">September 20, 2025</span>
+                </div>
+                <p class="review-text">"The pace is a bit fast for complete beginners. I had to supplement with online videos. Still, it's comprehensive and covers all the essentials."</p>
+            </div>
+        </section>
+
+        <section class="more-books-section">
+            <h2>More Books Like This</h2>
+            <div class="more-books-list">
+                <div class="more-books-item">
+                    <img src="https://picsum.photos/200/300?random=8" alt="Automate the Boring Stuff with Python Book Cover">
+                    <h3>Automate the Boring Stuff</h3>
+                </div>
+                <div class="more-books-item">
+                    <img src="https://picsum.photos/200/300?random=9" alt="Learning Python Book Cover">
+                    <h3>Learning Python</h3>
+                </div>
+                <div class="more-books-item">
+                    <img src="https://picsum.photos/200/300?random=10" alt="Python Programming Book Cover">
+                    <h3>Python Programming</h3>
+                </div>
+                <div class="more-books-item">
+                    <img src="https://picsum.photos/200/300?random=11" alt="Head First Python Book Cover">
+                    <h3>Head First Python</h3>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Gradient -->
+    <div class="bottom-gradient"></div>
+
+    <footer>
+        <p>&copy; 2025 BorrowBuzz. All rights reserved.</p>
+        <ul>
+            <li><a href="#">Help & Support</a></li>
+            <li><a href="#">Terms</a></li>
+            <li><a href="#">Donate</a></li>
+        </ul>
+    </footer>
+
+    <!-- Galaxy Simulation -->
+    <div class="galaxy-simulation">
+        <div class="star star1"></div>
+        <div class="star star2"></div>
+        <div class="star star3"></div>
+        <div class="star star4"></div>
+        <div class="star star5"></div>
+        <div class="star star6"></div>
+        <div class="star star7"></div>
+        <div class="star star8"></div>
+        <div class="star star9"></div>
+        <div class="star star10"></div>
+        <div class="star star11"></div>
+        <div class="star star12"></div>
+        <div class="star star13"></div>
+        <div class="star star14"></div>
+        <div class="star star15"></div>
+        <div class="star star16"></div>
+        <div class="star star17"></div>
+        <div class="star star18"></div>
+        <div class="star star19"></div>
+        <div class="star star20"></div>
+        <div class="star star21"></div>
+        <div class="star star22"></div>
+        <div class="star star23"></div>
+        <div class="star star24"></div>
+        <div class="star star25"></div>
+        <div class="star star26"></div>
+        <div class="star star27"></div>
+        <div class="star star28"></div>
+        <div class="star star29"></div>
+        <div class="star star30"></div>
+        <div class="shooting-star shooting-star1"></div>
+        <div class="shooting-star shooting-star2"></div>
+        <div class="shooting-star shooting-star3"></div>
+        <div class="shooting-star shooting-star4"></div>
+        <div class="shooting-star shooting-star5"></div>
+    </div>
+
+    <script src="../js/scripts.js"></script>
+    <script>
+        function borrowBook() {
+            if (confirm('Are you sure you want to borrow this book?')) {
+                alert('Book borrowed successfully! Check your dashboard.');
+            }
+        }
+
+        function searchBooks() {
+            const query = document.getElementById('search-input').value;
+            if (query) {
+                window.location.href = 'search.html?query=' + encodeURIComponent(query);
+            }
+        }
+    </script>
+</body>
+</html>

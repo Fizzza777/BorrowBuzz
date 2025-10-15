@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BorrowBuzz - Admin Panel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Top Gradient -->
+    <div class="top-gradient"></div>
+
+    <header class="hero">
+        <div class="logo-container">
+            <img src="../images/logo.png" alt="BorrowBuzz Logo" class="logo-image">
+            <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+        </div>
+        <nav class="top-nav">
+            <ul>
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="signup.html"><i class="fas fa-user-plus"></i> Sign Up</a></li>
+                <li><a href="login.html"><i class="fas fa-sign-in-alt"></i> Log In</a></li>
+                <li><a href="admin-login.html"><i class="fas fa-user-shield"></i> Admin</a></li>
+                <li><a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                <li><a href="#" id="logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </nav>
+        <nav class="sidebar">
+            <ul>
+                <li><a href="#overview">Dashboard Overview</a></li>
+                <li><a href="#users">Manage Users</a></li>
+                <li><a href="#requests">Book Requests</a></li>
+                <li><a href="#donations">Donation Approval</a></li>
+                <li><a href="dashboard.html">My Account</a></li>
+                <li><a href="#">Settings</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="content-container">
+        <h1 class="page-title">Admin Panel</h1>
+        <p class="page-subtitle">Manage Users, Books, and Requests</p>
+
+        <!-- Dashboard Overview -->
+        <section class="trending-books" id="overview">
+            <h2>Dashboard Overview</h2>
+            <div class="book-list">
+                <div class="book-item">
+                    <p><strong>Total Users:</strong> 150</p>
+                </div>
+                <div class="book-item">
+                    <p><strong>Books Borrowed:</strong> 320</p>
+                </div>
+                <div class="book-item">
+                    <p><strong>Pending Requests:</strong> 12</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- User Management -->
+        <section class="professor-suggestions" id="users">
+            <h2>User Management</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>001</td>
+                        <td>John Doe</td>
+                        <td>john@example.com</td>
+                        <td>Active</td>
+                        <td><button class="action-btn">Suspend</button> <button class="action-btn">Approve</button></td>
+                    </tr>
+                    <tr>
+                        <td>002</td>
+                        <td>Jane Smith</td>
+                        <td>jane@example.com</td>
+                        <td>Pending</td>
+                        <td><button class="action-btn">Suspend</button> <button class="action-btn">Approve</button></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+        <!-- Book Requests -->
+        <section class="top-borrowed-books" id="requests">
+            <h2>Book Requests</h2>
+            <div class="book-list">
+                <div class="book-item">
+                    <p><strong>User:</strong> John Doe</p>
+                    <p><strong>Book Title:</strong> The Great Gatsby</p>
+                    <p><strong>Action:</strong> Borrow</p>
+                    <p><strong>Status:</strong> Pending</p>
+                    <p><strong>Date:</strong> Oct 5, 2025</p>
+                    <button class="action-btn">Approve</button> <button class="action-btn">Deny</button>
+                </div>
+                <div class="book-item">
+                    <p><strong>User:</strong> Jane Smith</p>
+                    <p><strong>Book Title:</strong> 1984</p>
+                    <p><strong>Action:</strong> Return</p>
+                    <p><strong>Status:</strong> Pending</p>
+                    <p><strong>Date:</strong> Oct 5, 2025</p>
+                    <button class="action-btn">Approve</button> <button class="action-btn">Deny</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Donation Approval -->
+        <section class="trending-books" id="donations">
+            <h2>Donation Approval</h2>
+            <div class="book-list">
+                <div class="book-item">
+                    <p><strong>Donor:</strong> Alice Brown</p>
+                    <p><strong>Book Title:</strong> To Kill a Mockingbird</p>
+                    <p><strong>Condition:</strong> Good</p>
+                    <p><strong>Status:</strong> Pending</p>
+                    <p><strong>Date:</strong> Oct 10, 2025</p>
+                    <button class="action-btn">Approve</button> <button class="action-btn">Deny</button>
+                </div>
+                <div class="book-item">
+                    <p><strong>Donor:</strong> Bob Wilson</p>
+                    <p><strong>Book Title:</strong> Pride and Prejudice</p>
+                    <p><strong>Condition:</strong> Excellent</p>
+                    <p><strong>Status:</strong> Pending</p>
+                    <p><strong>Date:</strong> Oct 11, 2025</p>
+                    <button class="action-btn">Approve</button> <button class="action-btn">Deny</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Bottom Gradient -->
+    <div class="bottom-gradient"></div>
+
+    <footer>
+        <p>&copy; 2025 BorrowBuzz. All rights reserved.</p>
+        <ul>
+            <li><a href="#">Help & Support</a></li>
+            <li><a href="#">Terms</a></li>
+            <li><a href="#">Donate</a></li>
+        </ul>
+    </footer>
+
+    <!-- Galaxy Simulation -->
+    <div class="galaxy-simulation">
+        <div class="star star1"></div>
+        <div class="star star2"></div>
+        <div class="star star3"></div>
+        <div class="star star4"></div>
+        <div class="star star5"></div>
+        <div class="star star6"></div>
+        <div class="star star7"></div>
+        <div class="star star8"></div>
+        <div class="star star9"></div>
+        <div class="star star10"></div>
+        <div class="star star11"></div>
+        <div class="star star12"></div>
+        <div class="star star13"></div>
+        <div class="star star14"></div>
+        <div class="star star15"></div>
+        <div class="star star16"></div>
+        <div class="star star17"></div>
+        <div class="star star18"></div>
+        <div class="star star19"></div>
+        <div class="star star20"></div>
+        <div class="star star21"></div>
+        <div class="star star22"></div>
+        <div class="star star23"></div>
+        <div class="star star24"></div>
+        <div class="star star25"></div>
+        <div class="star star26"></div>
+        <div class="star star27"></div>
+        <div class="star star28"></div>
+        <div class="star star29"></div>
+        <div class="star star30"></div>
+        <div class="shooting-star shooting-star1"></div>
+        <div class="shooting-star shooting-star2"></div>
+        <div class="shooting-star shooting-star3"></div>
+        <div class="shooting-star shooting-star4"></div>
+        <div class="shooting-star shooting-star5"></div>
+    </div>
+
+    <script src="../js/scripts.js"></script>
+</body>
+</html>
